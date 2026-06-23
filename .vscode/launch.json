@@ -1,0 +1,45 @@
+class BankAccount:
+    def _init_(self,acc_no,name,balance):
+        self.account_number=acc_no
+        self.name=name
+        self.balance=balance
+
+    def deposit(self):
+
+        a=int(input("enter amount to deposit:-"))
+        self.balance+=a
+        print(a,"deposited succesfully")
+    
+    def withdraw(self):
+        b=int(input("enter amount to withdraw:-"))
+        if b>=self.balance:
+            print("you can not widraw money")
+        else:
+            self.balance-=b
+            print(b,"withdrawl succesfully")
+
+    def check_balance(self):
+        print("current balance=",self.balance)
+
+
+a=int(input("enter account number:- "))
+c=input("enter name:-")
+b=BankAccount(a,c,50000) 
+
+while True:
+    print("1.deposit")
+    print("2.withdraw")
+    print("3.check_balance")
+    print("4.exit")
+    choice=int(input("enter your choice:-"))
+    match choice:
+        case 1:
+            b.deposit()
+        case 2:
+            b.withdraw()
+        case 3:
+            b.check_balance()
+        case 4:
+            exit(0)
+        case _:
+            print("invalid choice")
